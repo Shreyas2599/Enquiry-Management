@@ -1,0 +1,184 @@
+<div class="container-fluid py-4">
+
+  <div class="row g-4">
+
+    <!-- LEFT: CATEGORY LIST (COL-7) -->
+    <div class="col-lg-7">
+
+      <div class="card border-0 shadow-sm h-100">
+
+        <!-- Card Header -->
+        <div class="card-header bg-warning d-flex justify-content-between align-items-center py-3">
+          <h5 class="mb-0 fw-bold">
+            <i class="bi bi-grid me-2"></i>
+            Category List
+          </h5>
+
+          <span class="badge bg-dark">
+            Total: 5
+          </span>
+        </div>
+
+        <!-- Card Body -->
+        <div class="card-body">
+
+          <!-- Search -->
+          <div class="row mb-3">
+            <div class="col-md-7">
+              <div class="input-group">
+                <span class="input-group-text bg-light">
+                  <i class="bi bi-search"></i>
+                </span>
+                <input type="text" class="form-control" placeholder="Search category...">
+              </div>
+            </div>
+          </div>
+
+          <!-- Table -->
+          <div class="table-responsive">
+
+            <table class="table table-hover table-bordered align-middle">
+
+              <thead class="table-light">
+                <tr>
+                  <th width="10%">Sr. No.</th>
+                  <th>Category Name</th>
+                  <th width="15%" class="text-center">Status</th>
+                  <th width="20%" class="text-center">Action</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                @for(item of categoryList(); track $index){
+                <tr>
+                  <td>{{$index + 1}}</td>
+                  <td class="fw-semibold">{{item.categoryName}}</td>
+                  <td class="text-center">
+                    <span [ngClass]="item.isActive?'bg-success':'bg-secondary'" class="badge ">{{item.isActive ?
+                      'Active' : 'Inactive'}}</span>
+                  </td>
+                  <td class="text-center">
+                    <button class="btn btn-sm btn-outline-primary me-1" title="Edit" (click)="editCategory(item)">
+                      <i class="bi bi-pencil-square"></i>
+                    </button>
+
+                    <button class="btn btn-sm btn-outline-danger" title="Delete" (click)="deleteCategory(item.categoryId)">
+                      <i class="bi bi-trash"></i>
+                    </button>
+                  </td>
+                  }
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <!-- Pagination UI -->
+          <div class="d-flex justify-content-between align-items-center mt-3">
+            <small class="text-muted">Showing 1 to 5 of 5 records</small>
+
+            <nav>
+              <ul class="pagination pagination-sm mb-0">
+                <li class="page-item disabled">
+                  <a class="page-link">Previous</a>
+                </li>
+                <li class="page-item active">
+                  <a class="page-link">1</a>
+                </li>
+                <li class="page-item disabled">
+                  <a class="page-link">Next</a>
+                </li>
+              </ul>
+            </nav>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+
+    <!-- RIGHT: CATEGORY FORM (COL-5) -->
+    <div class="col-lg-5">
+
+      <div class="card border-0 shadow-sm">
+
+        <!-- Card Header -->
+        <div class="card-header bg-warning py-3">
+          <h5 class="mb-0 fw-bold">
+            <i class="bi bi-plus-circle me-2"></i>
+            Add Category
+          </h5>
+        </div>
+
+        <!-- Card Body -->
+        <div class="card-body p-4">
+
+          <form>
+
+            <!-- Category ID -->
+            <input type="hidden" value="0">
+
+            <!-- Category Name -->
+            <div class="mb-4">
+              <label class="form-label fw-semibold">
+                Category Name <span class="text-danger">*</span>
+              </label>
+
+              <input type="text" class="form-control" [(ngModel)]="newCategory.categoryName" name="categoryName"
+                placeholder="Enter category name">
+            </div>
+
+            <!-- Active Status -->
+            <div class="mb-4">
+              <label class="form-label fw-semibold d-block">
+                Status
+              </label>
+
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" [(ngModel)]="newCategory.isActive" name="isActive"
+                  id="isActive" checked>
+
+                <label class="form-check-label" for="isActive">
+                  Active
+                </label>
+              </div>
+            </div>
+
+            <hr>
+
+            <!-- Buttons -->
+            <div class="d-flex gap-2">
+              <button type="reset" class="btn btn-secondary px-4">
+                <i class="bi bi-arrow-counterclockwise me-2"></i>
+                Reset
+              </button>
+              @if(newCategory.categoryId == 0){
+              <button type="submit" class="btn btn-primary px-4" (click)="saveCategory()">
+                <i class="bi bi-save me-2"></i>
+                Save
+              </button>
+              }@else {
+              <button type="submit" class="btn btn-warning px-4" (click)="updateCategory()">
+                <i class="bi bi-arrow-counterclockwise me-2"></i>
+                Update
+              </button>
+
+              }
+
+
+
+
+            </div>
+
+          </form>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

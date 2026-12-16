@@ -1,0 +1,351 @@
+
+<div class="login-wrapper">
+  <div class="login-container">
+
+    <!-- Left Branding Section -->
+    <div class="login-left">
+      <div class="brand-content">
+
+        <div class="brand-icon">
+          <i class="bi bi-chat-dots-fill"></i>
+        </div>
+
+        <h1>Inquiry<br>Management System</h1>
+
+        <div class="brand-divider"></div>
+
+        <p>Manage Customer Inquiries<br>Efficiently</p>
+
+        <div class="brand-illustration">
+          <i class="bi bi-clipboard-data"></i>
+          <i class="bi bi-search search-icon"></i>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Right Login Section -->
+    <div class="login-right">
+
+      <div class="login-form-container">
+
+        <div class="admin-icon">
+          <i class="bi bi-shield-lock-fill"></i>
+        </div>
+
+        <h2>Admin Login</h2>
+        <p class="login-subtitle">
+          Please login to access the admin panel
+        </p>
+
+        <form>
+
+          <!-- Username -->
+          <div class="form-group mb-3">
+            <div class="input-group">
+              <span class="input-group-text">
+                <i class="bi bi-person-fill"></i>
+              </span>
+
+              <input
+                type="text"
+                [(ngModel)]="logincredentials.username"
+                name="username"
+                class="form-control"
+                placeholder="Username"
+                autocomplete="username">
+            </div>
+          </div>
+
+          <!-- Password -->
+          <div class="form-group mb-4">
+            <div class="input-group">
+              <span class="input-group-text">
+                <i class="bi bi-lock-fill"></i>
+              </span>
+
+              <input
+                type="password"
+                [(ngModel)]="logincredentials.password"
+                name="password"
+                class="form-control"
+                placeholder="Password"
+                autocomplete="current-password">
+
+              <span class="input-group-text password-icon">
+                <i class="bi bi-eye-slash"></i>
+              </span>
+            </div>
+          </div>
+
+          <!-- Login Button -->
+          <button type="button" (click)="onLogin()" class="btn btn-login w-100">
+            <i class="bi bi-box-arrow-in-right me-2"></i>
+            Login
+          </button>
+
+        </form>
+
+        <!-- Secure Access -->
+        <div class="secure-access">
+          <div class="secure-divider"></div>
+          <span>Secure Access</span>
+          <div class="secure-divider"></div>
+        </div>
+
+        <div class="secure-icon">
+          <i class="bi bi-shield-fill-check"></i>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<style>
+  .login-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    background: linear-gradient(135deg, #f4f7ff, #e8efff);
+  }
+
+  .login-container {
+    width: 100%;
+    max-width: 1230px;
+    min-height: 650px;
+    display: flex;
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 15px 45px rgba(20, 50, 100, 0.12);
+  }
+
+  /* Left Section */
+
+  .login-left {
+    width: 46%;
+    background: linear-gradient(145deg, #0866c5, #07377e);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 35px;
+    text-align: center;
+  }
+
+  .brand-content {
+    width: 100%;
+  }
+
+  .brand-icon {
+    font-size: 65px;
+    margin-bottom: 20px;
+  }
+
+  .brand-content h1 {
+    font-size: 38px;
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 25px;
+  }
+
+  .brand-divider {
+    width: 75%;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.3);
+    margin: 25px auto;
+  }
+
+  .brand-content p {
+    font-size: 22px;
+    line-height: 1.6;
+    margin-bottom: 40px;
+  }
+
+  .brand-illustration {
+    position: relative;
+    font-size: 150px;
+    color: #8fc4ff;
+    margin-top: 20px;
+  }
+
+  .brand-illustration .search-icon {
+    position: absolute;
+    font-size: 65px;
+    color: white;
+    top: 65px;
+    right: 20%;
+  }
+
+  /* Right Section */
+
+  .login-right {
+    width: 54%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 50px;
+  }
+
+  .login-form-container {
+    width: 100%;
+    max-width: 550px;
+    text-align: center;
+  }
+
+  .admin-icon {
+    font-size: 90px;
+    color: #1765dc;
+    margin-bottom: 10px;
+  }
+
+  .login-form-container h2 {
+    font-size: 38px;
+    font-weight: 700;
+    color: #101e3a;
+    margin-bottom: 10px;
+  }
+
+  .login-subtitle {
+    font-size: 19px;
+    color: #647087;
+    margin-bottom: 38px;
+  }
+
+  /* Input Fields */
+
+  .input-group {
+    height: 70px;
+  }
+
+  .input-group-text {
+    background: #fff;
+    border: 1px solid #d8dfeb;
+    border-right: 0;
+    color: #52617a;
+    font-size: 21px;
+    padding: 0 20px;
+  }
+
+  .input-group .form-control {
+    height: 70px;
+    border: 1px solid #d8dfeb;
+    border-left: 0;
+    font-size: 19px;
+    box-shadow: none;
+  }
+
+  .input-group .form-control::placeholder {
+    color: #8793a8;
+  }
+
+  .input-group:focus-within .input-group-text,
+  .input-group:focus-within .form-control {
+    border-color: #1765dc;
+  }
+
+  .password-icon {
+    border-left: 0;
+    cursor: pointer;
+  }
+
+  /* Login Button */
+
+  .btn-login {
+    height: 70px;
+    background: linear-gradient(90deg, #075bd5, #0965d9);
+    color: white;
+    font-size: 23px;
+    font-weight: 600;
+    border-radius: 10px;
+    border: none;
+    transition: 0.3s;
+  }
+
+  .btn-login:hover {
+    background: #084db0;
+    color: white;
+    transform: translateY(-2px);
+  }
+
+  /* Secure Access */
+
+  .secure-access {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 38px;
+    color: #52617a;
+    font-size: 17px;
+    white-space: nowrap;
+  }
+
+  .secure-divider {
+    flex: 1;
+    height: 2px;
+    background: #dce2ed;
+  }
+
+  .secure-icon {
+    font-size: 35px;
+    color: #0863dc;
+    margin-top: 12px;
+  }
+
+  /* Responsive */
+
+  @media (max-width: 768px) {
+    .login-wrapper {
+      padding: 15px;
+    }
+
+    .login-container {
+      flex-direction: column;
+    }
+
+    .login-left,
+    .login-right {
+      width: 100%;
+    }
+
+    .login-left {
+      min-height: 230px;
+      padding: 30px 20px;
+    }
+
+    .brand-icon {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+
+    .brand-content h1 {
+      font-size: 26px;
+    }
+
+    .brand-content p {
+      font-size: 17px;
+      margin-bottom: 0;
+    }
+
+    .brand-illustration {
+      display: none;
+    }
+
+    .login-right {
+      padding: 40px 25px;
+    }
+
+    .login-form-container h2 {
+      font-size: 30px;
+    }
+
+    .login-subtitle {
+      font-size: 15px;
+    }
+  }
+</style>

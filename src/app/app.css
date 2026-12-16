@@ -1,0 +1,80 @@
+
+.custom-navbar {
+  background: linear-gradient(90deg, #073b82, #0866c5);
+  padding: 14px 0;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+}
+
+.navbar-brand {
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.brand-icon {
+  font-size: 29px;
+  color: #8ec5ff;
+}
+
+.brand-highlight {
+  color: #8ec5ff;
+}
+
+.navbar-nav .nav-link {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 15px;
+  font-weight: 500;
+  padding: 10px 14px !important;
+  border-radius: 7px;
+  transition: 0.3s;
+}
+
+.navbar-nav .nav-link:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.navbar-nav .nav-link.active {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.btn-login {
+  background: #fff;
+  color: #0755a8;
+  font-weight: 600;
+  padding: 9px 20px;
+  border-radius: 7px;
+  border: none;
+  transition: 0.3s;
+}
+
+.btn-login:hover {
+  background: #e5efff;
+  color: #073b82;
+}
+
+.navbar-toggler {
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.navbar-toggler:focus {
+  box-shadow: none;
+}
+
+@media (max-width: 991px) {
+  .navbar-nav {
+    align-items: stretch !important;
+    padding-top: 15px;
+  }
+
+  .navbar-nav .nav-link {
+    padding: 12px 15px !important;
+  }
+
+  .btn-login {
+    display: block;
+    text-align: center;
+    margin-top: 10px;
+  }
+}

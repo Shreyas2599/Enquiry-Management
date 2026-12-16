@@ -1,0 +1,67 @@
+<nav class="navbar navbar-expand-lg navbar-dark custom-navbar">
+  <div class="container-fluid px-4">
+
+    <!-- Brand -->
+    <a class="navbar-brand d-flex align-items-center gap-2" routerLink="/home">
+      <i class="bi bi-chat-square-text-fill brand-icon"></i>
+      <span>Inquiry<span class="brand-highlight">Hub</span></span>
+    </a>
+
+    <!-- Mobile Toggle -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+      aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Navbar Menus -->
+    <div class="collapse navbar-collapse" id="mainNavbar">
+
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+
+        <!-- New Enquiry -->
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/home" routerLinkActive="active">
+            <i class="bi bi-plus-circle me-2"></i>
+            New Enquiry
+          </a>
+        </li>
+        @if(this.loggedusername != '') {
+        <!-- Enquiry List -->
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/enquiry-list" routerLinkActive="active">
+            <i class="bi bi-card-list me-2"></i>
+            Enquiry List
+          </a>
+        </li>
+
+        <!-- Category Master -->
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/category" routerLinkActive="active">
+            <i class="bi bi-grid me-2"></i>
+            Category Master
+          </a>
+        </li>
+
+        <!-- Status Master -->
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/status" routerLinkActive="active">
+            <i class="bi bi-tags me-2"></i>
+            Status Master
+          </a>
+        </li>
+        }
+        <!-- Login -->
+        <li class="nav-item ms-lg-2">
+          <a class="btn btn-login" routerLink="/login">
+            <i class="bi bi-box-arrow-in-right me-2"></i>
+            Login
+          </a>
+        </li>
+
+      </ul>
+
+    </div>
+  </div>
+</nav>
+
+<router-outlet></router-outlet>
